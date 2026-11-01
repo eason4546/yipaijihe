@@ -4,9 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="logo.png">
+<link rel="preload" as="image" href="plaza/card_s.webp" imagesrcset="plaza/card_s.webp 800w, plaza/card.webp 1600w" imagesizes="(min-width:760px) 720px, 100vw">
 <title>一拍即合</title>
 <meta name="description" content="一拍即合：活動、展場、燈會與水電油漆的按日工作媒合。互相合作　創造無間成就。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=DM+Mono:wght@500&display=swap">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://profile.line-scdn.net https://*.googleusercontent.com; connect-src 'self' https://hjzihajhrfdzhquoydxl.supabase.co https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="一拍即合">
+<meta property="og:title" content="一拍即合｜找工作・找人手">
+<meta property="og:description" content="按日、按班的現場工作，看清楚再報名。一檔活動刊一次，現場點名、簽到表和勞報單直接出。">
+<meta property="og:url" content="https://eason4546.github.io/yipaijihe/app.html">
+<meta property="og:image" content="https://eason4546.github.io/yipaijihe/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&amp;family=DM+Mono:wght@500&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&amp;family=DM+Mono:wght@500&amp;display=swap"></noscript>
 <style>
 :root{
   --bg:#FFFFFF; --soft:#F6F7F9; --line:#E4E7EB; --ink:#1F2328; --muted:#5F6670;
@@ -63,7 +78,7 @@ a.card:active{transform:scale(.995)}
 .chip.r{background:var(--red-soft);color:var(--red)}
 .chip.a{background:var(--amber-soft);color:var(--amber)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700;font-size:16px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn.o{background:var(--orange);color:#fff}
+.btn.o{background:#C94A12;color:#fff}
 .btn.b{background:var(--blue);color:#fff}
 .btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .btn.line{background:#06C755;color:#fff}
@@ -111,7 +126,7 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--blue);bord
 .tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:12px;text-decoration:none;color:var(--muted);font-weight:700}
 .tabs a svg{width:24px;height:24px}
-.tabs a.on{color:var(--orange)}
+.tabs a.on{color:var(--orange-ink)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:30;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--orange);border-radius:50%;animation:sp 1s linear infinite;margin:40px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -148,7 +163,7 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--blue);bord
 <script src="plaza-card.js"></script>
 <script src="gear.js"></script>
 <header><div class="wrap bar">
-  <a class="brand" href="index.html"><img src="logo.png" alt=""><span><b>一拍即合</b><small>互相合作　創造無間成就</small></span></a>
+  <a class="brand" href="index.html"><img src="logo.png" width="37" height="24" alt=""><span><b>一拍即合</b><small>互相合作　創造無間成就</small></span></a>
   <a class="sw" id="sw" href="#/boss">我是雇主</a>
 </div></header>
 <main><div class="wrap" id="app"><div class="spin"></div></div></main>
@@ -226,13 +241,14 @@ window.addEventListener('hashchange',route);
 
 /* ========= 找工作 ========= */
 let JOBS=null, F={hall:'',city:''};
+function jobsReq(extra){ return Object.assign(S.worker?{a:'jobs',wid:S.worker.id,token:S.worker.token}:{a:'jobs'},extra||{}); }
 function cacheJobs(j){ JOBS=j; try{ localStorage.setItem('ypjh_jobs',JSON.stringify(j)); }catch(e){} }
 async function jobsPage(){
   if(!JOBS){
     let c=null; try{ c=JSON.parse(localStorage.getItem('ypjh_jobs')||'null'); }catch(e){}
-    if(c){ JOBS=c; renderJobs(); api({a:'jobs'}).then(function(r){ cacheJobs(r.jobs); if(/^#?\/?$/.test(location.hash.replace('#',''))) renderJobs(); }).catch(function(){}); return; }
+    if(c){ JOBS=c; renderJobs(); api(jobsReq()).then(function(r){ cacheJobs(r.jobs); if(/^#?\/?$/.test(location.hash.replace('#',''))) renderJobs(); }).catch(function(){}); return; }
     loading();
-    try{ cacheJobs((await api({a:'jobs'})).jobs); }catch(e){ $app.innerHTML=errBox(e,true); return; }
+    try{ cacheJobs((await api(jobsReq())).jobs); }catch(e){ $app.innerHTML=errBox(e,true); return; }
   }
   renderJobs();
 }
@@ -245,7 +261,7 @@ function renderJobs(){
     '<div class="seg" role="group" aria-label="館別">'+['','活動館','工程館'].map(function(h){ return '<button aria-pressed="'+(F.hall===h)+'" data-h="'+h+'">'+(h||'全部')+'</button>'; }).join('')+'</div>'+
     (cities.length>1?'<select class="i" id="city" aria-label="縣市"><option value="">全部縣市</option>'+cities.map(function(c){return '<option'+(F.city===c?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select>':'')+
     (list.length?list.map(jobCard).join(''):
-      '<div class="card empty"><img src="highfive.png" alt=""><h3>目前沒有開放中的班別</h3><p class="muted">先登錄，有適合你的班別會第一時間通知你。</p>'+(S.worker?'':'<a class="btn o" href="#/join">登錄當拍檔</a>')+'</div>')+
+      '<div class="card empty"><img src="highfive.webp" width="560" height="322" alt=""><h3>目前沒有開放中的班別</h3><p class="muted">先登錄，有適合你的班別會第一時間通知你。</p>'+(S.worker?'':'<a class="btn o" href="#/join">登錄當拍檔</a>')+'</div>')+
     '</div>';
   if(window.PlazaCard) PlazaCard.mount($app);
   $app.querySelectorAll('.seg button').forEach(function(b){ b.onclick=function(){ F.hall=b.dataset.h; jobsPage(); }; });
@@ -262,7 +278,7 @@ function jobCard(j){
 }
 async function jobPage(pid){
   let j=JOBS&&JOBS.filter(function(x){return x.id===pid;})[0];
-  if(!j){ loading(); try{ j=(await api({a:'jobs',id:pid})).jobs[0]; }catch(e){ $app.innerHTML=errBox(e,true); return; } }
+  if(!j){ loading(); try{ j=(await api(jobsReq({id:pid}))).jobs[0]; }catch(e){ $app.innerHTML=errBox(e,true); return; } }
   if(!j){ $app.innerHTML='<a class="back" href="#/">‹ 返回</a>'+errBox('這檔活動已經結束或下架'); return; }
   let mine={};
   if(S.worker){ try{ (await api({a:'me',id:S.worker.id,token:S.worker.token})).list.forEach(function(x){ if(x.shift&&['24小時內取消','48小時前取消','未錄取'].indexOf(x.status)<0) mine[x.shift.id]=x.status; }); }catch(e){} }
@@ -344,7 +360,7 @@ async function finishOauth(p,next,role){
 function loginPage(){
   const next=qs('next')||'/me';
   $app.innerHTML='<div class="page"><div class="card" style="gap:16px;padding:24px 20px">'+
-    '<div style="text-align:center"><img src="highfive.png" alt="" style="width:150px"><h1 style="font-size:22px;font-weight:900;margin-top:6px">登入一拍即合</h1><p class="muted">登入後就能報名、打卡、看你的出勤信用</p></div>'+
+    '<div style="text-align:center"><img src="highfive.webp" width="560" height="322" alt="" style="width:150px"><h1 style="font-size:22px;font-weight:900;margin-top:6px">登入一拍即合</h1><p class="muted">登入後就能報名、打卡、看你的出勤信用</p></div>'+
     socialButtons()+
     ((LINE_CHANNEL_ID||GOOGLE_CLIENT_ID)?'<div class="divider">或用手機登入</div>':'')+
     '<label class="f">手機<input class="i num" id="ph" inputmode="tel" autocomplete="tel" placeholder="0912345678"></label>'+
@@ -392,6 +408,7 @@ function joinPage(){
   $app.innerHTML='<div class="page"><div class="ph"><h1>登錄當拍檔</h1><p class="muted">三步完成，之後一鍵報名</p></div>'+steps+
     '<div class="card" style="gap:14px">'+body+'</div>'+
     '<div class="btns">'+(J.step>1?'<button class="btn g" id="prev">上一步</button>':'')+'<button class="btn o" id="nextb">'+(J.step<3?'下一步':'完成登錄')+'</button></div>'+
+    (J.step===3?'<p class="small muted" style="text-align:center">完成登錄即表示你已閱讀<a href="privacy.html" target="_blank" rel="noopener">個資告知與隱私權說明</a>。</p>':'')+
     (J.step===1&&!viaSocial?'<p class="small muted" style="text-align:center">已經登錄過？<a href="#/login?next='+encodeURIComponent(next)+'">登入</a></p>':'')+'</div>';
   if(J.step===1&&!viaSocial) bindSocial(next,'worker');
   $app.querySelectorAll('.picks').forEach(function(p){ p.querySelectorAll('.pick').forEach(function(b){ b.onclick=function(){ const arr=J[p.dataset.k], t=b.textContent, i=arr.indexOf(t); if(i>=0) arr.splice(i,1); else arr.push(t); b.setAttribute('aria-pressed',i<0); }; }); });
@@ -435,6 +452,7 @@ async function mePage(){
       return '<div class="card"><div class="row between"><b>'+esc(e.title)+'</b>'+status(x.status)+'</div>'+
         '<div class="meta"><span>'+esc(s.role)+'</span><span class="num">'+md(s.date||'')+'（'+wk(s.date||'')+'）'+esc(s.start)+'－'+esc(s.end)+'</span><span>'+esc(e.employer)+'</span></div>'+
         (x.in||x.out?'<div class="meta num"><span>上班 '+esc(x.in||'—')+'</span><span>下班 '+esc(x.out||'—')+'</span>'+(x.hours?'<span>'+esc(x.hours)+' 小時</span>':'')+(+x.pay?'<span>應領 $'+money(x.pay)+'</span>':'')+'</div>':'')+
+        payRow(x)+
         '<div class="btns">'+
           (x.status==='已錄取'&&today?'<a class="btn o sm" href="#/checkin">去打卡</a>':'')+
           (x.canReview?'<a class="btn b sm" href="#/review/'+x.record+'">評價雇主 +1 信用</a>':'')+
@@ -443,6 +461,13 @@ async function mePage(){
     }).join(''):'<div class="card empty"><p class="muted">還沒有報名紀錄</p><a class="btn o" href="#/">去找工作</a></div>')+
     '<div class="card small muted">出勤信用：完成一班 +2、救援班 +3、遲到 −5、24 小時內取消 −10、放鳥 −20、寫評價 +1。</div>'+
     '<button class="btn g" id="logout">登出</button></div>';
+  $app.querySelectorAll('[data-paid],[data-late]').forEach(function(b){ b.onclick=async function(){
+    const late=!!b.dataset.late, rec=b.dataset.paid||b.dataset.late;
+    if(late&&!b.dataset.sure){ b.dataset.sure='1'; b.textContent='再按一次確定回報'; return; }
+    b.disabled=true;
+    try{ await api({a:'paid',id:S.worker.id,token:S.worker.token,record:rec,result:late?'逾期未收':'已收款'}); toast(late?'已回報逾期未收，謝謝你':'已記錄，謝謝回報'); mePage(); }
+    catch(e){ toast(e.message); b.disabled=false; }
+  }; });
   $app.querySelectorAll('[data-cancel]').forEach(function(b){ b.onclick=async function(){
     if(b.dataset.st==='已錄取'&&!confirmBox(b,'開工前 24 小時內取消會扣 10 分，確定取消？')) return;
     b.disabled=true;
@@ -450,6 +475,14 @@ async function mePage(){
     catch(e){ toast(e.message); b.disabled=false; }
   }; });
   document.getElementById('logout').onclick=function(){ S={}; save(); toast('已登出'); go('#/'); };
+}
+function payRow(x){
+  if(x.status!=='完成'&&x.status!=='遲到') return '';
+  if(x.paid==='已收款') return '<div class="row small"><span class="chip g">已收到薪水</span></div>';
+  if(x.paid==='逾期未收') return '<div class="row small"><span class="chip r">已回報逾期未收</span></div>';
+  return '<div class="sb"><div class="row between small"><b>收到薪水了嗎？</b><span class="muted num">發薪期限 '+esc(md(x.payDue||''))+'</span></div>'+
+    '<div class="btns"><button class="btn g sm" data-paid="'+esc(x.record)+'">已收到</button>'+(x.pastDue?'<button class="btn g sm" data-late="'+esc(x.record)+'">過期還沒收到</button>':'')+'</div>'+
+    '<span class="small muted">你的回報會累積成雇主的準時發薪率，雇主改不了。</span></div>';
 }
 function confirmBox(b,msg){ if(b.dataset.sure) return true; b.dataset.sure='1'; b.textContent='再按一次確定'; toast(msg); setTimeout(function(){ delete b.dataset.sure; b.textContent='取消'; },4000); return false; }
 
@@ -461,7 +494,7 @@ async function checkinPage(){
   let d; try{ d=await api({a:'me',id:S.worker.id,token:S.worker.token}); }catch(e){ $app.innerHTML=errBox(e,true); return; }
   const t=todayStr();
   const list=d.list.filter(function(x){ return x.shift&&['已錄取','完成','遲到'].indexOf(x.status)>=0&&x.shift.date===t; });
-  if(!list.length){ $app.innerHTML='<div class="page"><div class="ph"><h1>到場打卡</h1></div><div class="card empty"><img src="highfive.png" alt=""><h3>今天沒有要上的班</h3><p class="muted">被錄取的班別，當天會出現在這裡。</p><a class="btn g" href="#/me">看我的報名</a></div></div>'; return; }
+  if(!list.length){ $app.innerHTML='<div class="page"><div class="ph"><h1>到場打卡</h1></div><div class="card empty"><img src="highfive.webp" width="560" height="322" alt=""><h3>今天沒有要上的班</h3><p class="muted">被錄取的班別，當天會出現在這裡。</p><a class="btn g" href="#/me">看我的報名</a></div></div>'; return; }
   if(!CK.shift||!list.some(function(x){return x.shift.id===CK.shift;})) CK.shift=list[0].shift.id;
   const cur=list.filter(function(x){return x.shift.id===CK.shift;})[0];
   $app.innerHTML='<div class="page"><div class="ph"><h1>到場打卡</h1><p class="muted">到集合點後，輸入領班公布的 4 位數口令</p></div>'+
@@ -592,7 +625,7 @@ function postPage(){
       '<div class="grid2"><label class="f">供餐<input class="i" data-k="meal" value="'+esc(P.meal)+'" placeholder="晚餐便當／無"></label><label class="f">加保勞保<select class="i" data-k="insurance">'+opt(['有','無','還不確定'],P.insurance)+'</select></label></div>'+
       '<label class="f">發薪方式<select class="i" data-k="pay">'+opt(['當天現金','活動結束後 7 天內匯款','活動結束後 14 天內匯款','其他'],P.pay)+'</select></label>'+
       '<label class="f">注意事項<textarea class="i" data-k="notes">'+esc(P.notes)+'</textarea></label></div>'+
-    '<button class="btn b full" id="p_go">送出刊登</button><p class="small muted" style="text-align:center">送出後我們會確認資料，通常 1 天內開放報名。</p></div>';
+    '<button class="btn b full" id="p_go">送出刊登</button><p class="small muted" style="text-align:center">送出後我們會確認資料，通常 1 天內開放報名。送出即表示你已閱讀<a href="privacy.html" target="_blank" rel="noopener">個資告知與隱私權說明</a>。</p></div>';
   const sync=function(){
     $app.querySelectorAll('[data-k]').forEach(function(el){ let v=el.value; if(el.type==='date') v=v.replace(/-/g,'/'); P[el.dataset.k]=v; });
     $app.querySelectorAll('.sb[data-i]').forEach(function(box){ const s=P.shifts[+box.dataset.i]; box.querySelectorAll('[data-s]').forEach(function(el){ let v=el.value; if(el.type==='date') v=v.replace(/-/g,'/'); if(el.dataset.s==='rescue') v=!!v; s[el.dataset.s]=v; }); });
@@ -621,7 +654,7 @@ function postPage(){
 function postedPage(pid,key,code){
   const link=SITE+'#/manage/'+pid+'/'+key;
   $app.innerHTML='<div class="page"><div class="card" style="align-items:center;text-align:center;gap:14px;padding:24px 18px">'+
-    '<img src="highfive.png" alt="" style="width:160px"><h1 style="font-size:22px;font-weight:900">刊登送出了！</h1>'+
+    '<img src="highfive.webp" width="560" height="322" alt="" style="width:160px"><h1 style="font-size:22px;font-weight:900">刊登送出了！</h1>'+
     '<p class="muted">我們確認資料後就會開放報名，通常 1 天內。</p>'+
     '<div style="width:100%" class="sb"><b>現場打卡口令</b><div class="big">'+esc(code)+'</div><span class="small muted">活動當天公布給拍檔，到場輸入就能打卡</span></div>'+
     '<div style="width:100%;text-align:left" class="sb"><b>專屬管理連結</b><span class="small muted">報名、錄取、點名、簽到表都在這裡。可以傳給現場領班。</span><input class="i small" readonly value="'+esc(link)+'" id="lk"><button class="btn b" id="cp">複製連結</button></div>'+
@@ -665,6 +698,7 @@ async function managePage(pid,key){
     const showT=['已錄取','完成','遲到'].indexOf(p.status)>=0;
     return '<div class="person" data-r="'+p.record+'"><div class="row between"><div style="min-width:0"><b>'+esc(p.name)+'</b> <span class="muted small num">'+esc(p.worker)+'</span><div class="meta small"><span>信用 <b class="num">'+esc(p.credit)+'</b></span><span>完成 <span class="num">'+esc(p.done)+'</span> 班</span>'+(p.wstatus&&p.wstatus!=='正常'?'<span style="color:var(--red)">'+esc(p.wstatus)+'</span>':'')+'</div></div>'+status(p.status)+'</div>'+
       (p.types||p.cert?'<div class="small muted">'+esc(p.types)+(p.cert?'｜'+esc(p.cert):'')+'</div>':'')+
+      (p.status==='完成'||p.status==='遲到'?'<div class="small">'+(p.paid==='已收款'?'<span class="chip g">拍檔回報：已收到薪水</span>':p.paid==='逾期未收'?'<span class="chip r">拍檔回報：逾期未收</span>':'<span class="muted">拍檔還沒回報收到薪水</span>')+'</div>':'')+
       (p.phone?'<div class="row small"><a href="tel:'+esc(p.phone.replace(/\D/g,''))+'">📞 '+esc(p.phone)+'</a>'+(p.line?'<span class="muted">LINE：'+esc(p.line)+'</span>':'')+'</div>':'')+
       (showT?'<div class="grid2"><label class="f small">上班<input class="i" type="time" data-t="in" value="'+esc(p.in)+'"></label><label class="f small">下班<input class="i" type="time" data-t="out" value="'+esc(p.out)+'"></label></div>'+(p.hours?'<div class="small muted num">'+esc(p.hours)+' 小時・應付 $'+money(p.pay)+'</div>':''):'')+
       (acts?'<div class="btns">'+acts+'</div>':'')+'</div>';

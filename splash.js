@@ -39,9 +39,9 @@
       '<div class="sh so"></div><div class="sh sb"></div><div class="puffs L" style="will-change:auto"></div>'+
       '<div class="fx"><div class="flash"></div></div>'+
       '<div class="L g1"><div class="L g2">'+
-        '<div class="L ao"><img src="m_orange.png" alt=""><img class="cap" src="cap_o.png" alt=""></div>'+
-        '<div class="L ab"><img src="m_blue.png" alt=""><img class="cap" src="cap_b.png" alt=""></div>'+
-        '<img class="L spark" src="m_spark.png" alt="">'+
+        '<div class="L ao"><img src="m_orange.webp" alt=""><img class="cap" src="cap_o.webp" alt=""></div>'+
+        '<div class="L ab"><img src="m_blue.webp" alt=""><img class="cap" src="cap_b.webp" alt=""></div>'+
+        '<img class="L spark" src="m_spark.webp" alt="">'+
       '</div></div>'+
       '<div class="fx fx2"><div class="ring"></div></div>'+
     '</div>'+
@@ -202,7 +202,7 @@
     if(!el.parentNode) mount();
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ build(); timer=setTimeout(function(){close(false);},EXIT); }); });
   }
-  var imgs=['m_orange.png','m_blue.png','m_spark.png','cap_o.png','cap_b.png'].map(function(s){ var i=new Image(); i.src=s; return i.decode?i.decode().catch(function(){}):new Promise(function(r){i.onload=i.onerror=r;}); });
+  var imgs=['m_orange.webp','m_blue.webp','m_spark.webp','cap_o.webp','cap_b.webp'].map(function(s){ var i=new Image(); i.src=s; return i.decode?i.decode().catch(function(){}):new Promise(function(r){i.onload=i.onerror=r;}); });
   Promise.all(imgs).then(function(){ if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); });
   setTimeout(go,1500);
 })();

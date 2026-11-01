@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="logo.png">
+<title>個資告知與隱私權說明｜一拍即合</title>
+<meta name="description" content="一拍即合蒐集哪些個人資料、用在哪裡、誰看得到、保存多久，以及你可以怎麼查詢、更正或刪除。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&amp;display=swap"></noscript>
+<style>
+:root{
+  --bg:#FFFFFF; --soft:#F6F7F9; --line:#E4E7EB; --ink:#1F2328; --muted:#5F6670;
+  --orange:#E8561C; --orange-soft:#FFF1E8; --orange-ink:#B83E0C; --blue-ink:#2D4FC0;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14171B; --soft:#1C2026; --line:#2C323A; --ink:#E8EAED; --muted:#A3AAB3;
+  --orange:#FF7A45; --orange-soft:#33211A; --orange-ink:#FFB08F; --blue-ink:#A9BCFF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14171B; --soft:#1C2026; --line:#2C323A; --ink:#E8EAED; --muted:#A3AAB3;
+  --orange:#FF7A45; --orange-soft:#33211A; --orange-ink:#FFB08F; --blue-ink:#A9BCFF; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--blue-ink)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{height:26px;width:auto}
+.brand b{font-size:19px;letter-spacing:.04em;font-weight:900;display:block;line-height:1.1}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
+main{padding-block:28px 56px}
+h1{font-size:clamp(26px,5vw,36px);font-weight:900;line-height:1.3;margin:0}
+.meta{color:var(--muted);font-size:14px;margin-top:6px}
+.lead{margin-top:16px;padding:14px 16px;background:var(--orange-soft);border-radius:12px}
+h2{font-size:20px;font-weight:900;margin:32px 0 8px;line-height:1.4}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:1.3em}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;width:28%}
+.todo{background:#FFF6D6;color:#7A5200;border-radius:6px;padding:0 6px}
+footer{border-top:1px solid var(--line);padding-block:24px 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+@media (max-width:520px){ th{width:34%} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="logo.png" width="40" height="26" alt=""><span><b>一拍即合</b><small>互相合作　創造無間成就</small></span></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>個資告知與隱私權說明</h1>
+    <p class="meta">測試期版本・最後更新 2026 年 11 月 1 日</p>
+    <p class="lead">一句話版本：我們只蒐集媒合工作需要的資料，不蒐集身分證字號和銀行帳號，不賣資料，也不放廣告追蹤。你的手機只有在雇主錄取你之後，才會讓那位雇主看到。</p>
+
+    <h2>一、誰在蒐集</h2>
+    <p>一拍即合（測試期間由個人營運）。個資相關的查詢與請求，請寄到：<span class="todo" id="contact">聯絡信箱上線前公布</span>。</p>
+
+    <h2>二、蒐集目的</h2>
+    <ul>
+      <li>工作媒合：刊登職缺、報名、錄取、現場點名與打卡、計算工時與應付金額、產生簽到表與勞報單。</li>
+      <li>信用與評價：累積出勤信用、雇主準時發薪率、雙方互評與屏蔽。</li>
+      <li>帳號與安全：登入、防止冒用、灌水與暴力破解。</li>
+      <li>改善服務：以去識別化的統計資料分析使用情形。</li>
+    </ul>
+
+    <h2>三、蒐集哪些資料</h2>
+    <table>
+      <tr><th>工讀生</th><td>姓名、手機、LINE 名稱（選填）、居住地區、可上班時段、想做的工作、證照與經驗（自填）、是否年滿 18 歲；登入碼只存加密後的雜湊值，我們看不到原本的數字。</td></tr>
+      <tr><th>雇主</th><td>公司或師傅名稱、統一編號（選填）、聯絡人、手機，以及刊登的活動與班別資料。</td></tr>
+      <tr><th>使用紀錄</th><td>報名與錄取狀態、上下班時間、工時與應付金額、薪水是否收到的回報、評價分數與文字、屏蔽紀錄。</td></tr>
+      <tr><th>打卡位置</th><td>打卡時，經你在瀏覽器同意後取得的位置與精確度，只用來確認到場。不同意也可以用現場口令打卡。</td></tr>
+      <tr><th>安全紀錄</th><td>登入與操作嘗試紀錄（手機或帳號編號、IP 位址、時間），用來擋暴力破解與灌水，原則上保存 2 天後刪除。</td></tr>
+      <tr><th>LINE／Google 登入</th><td>開放後若你選擇用 LINE 或 Google 登入，會取得該帳號的識別碼、顯示名稱與頭像。</td></tr>
+    </table>
+    <p>我們<b>不蒐集</b>身分證字號、銀行帳號。勞報單上需要的身分證字號和戶籍地址，是印出紙本後由工作人員本人填寫，不經過一拍即合。</p>
+
+    <h2>四、誰看得到</h2>
+    <ul>
+      <li>雇主可以看到報名者的姓名、出勤信用、完成班數、工作類型、證照與地區；<b>錄取之後</b>才看得到手機與 LINE 名稱。</li>
+      <li>所有人都看得到職缺內容、雇主名稱、雇主準時發薪率與平均評價。</li>
+      <li>評價內容公開時不顯示名字；屏蔽原因只有平台看得到，對方不會收到通知。</li>
+      <li>我們不會出售、出租你的個人資料，也不會提供給廣告商。法律要求（例如司法機關依法調取）時除外。</li>
+    </ul>
+
+    <h2>五、存放在哪裡、用了哪些服務</h2>
+    <ul>
+      <li>資料庫與後台：Supabase，資料中心位於日本東京。資料表全部鎖定，只有一拍即合的後台程式能讀寫，傳輸全程加密。</li>
+      <li>網站：GitHub Pages。</li>
+      <li>字型：Google Fonts，你的瀏覽器會連到 Google 下載字型檔。</li>
+      <li>裝備推薦：連到購物網站的商品或搜尋頁，點過去之後適用該網站自己的隱私權政策。</li>
+      <li>瀏覽器儲存：用你手機或電腦上的瀏覽器儲存空間記住登入狀態與職缺快取。不使用廣告或追蹤 Cookie。</li>
+    </ul>
+
+    <h2>六、保存多久</h2>
+    <p>帳號存在期間會保存你的資料。你提出刪除請求後，我們會在 30 天內刪除或去識別化；法令要求保存，或為處理進行中的薪資、評價爭議而必須保存的部分除外，處理完畢後一併刪除。</p>
+
+    <h2>七、你的權利</h2>
+    <p>依個人資料保護法第 3 條，你可以：查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集處理或利用、請求刪除。請透過第一點的聯絡方式提出，我們確認是本人後會盡快處理。</p>
+    <p>你也可以不提供資料，但沒有姓名、手機等必要資料就無法報名或刊登。</p>
+
+    <h2>八、未滿 18 歲</h2>
+    <p>未滿 18 歲的工讀生，請先取得法定代理人（通常是父母）同意再登錄與報名。</p>
+
+    <h2>九、說明更新</h2>
+    <p>內容有重要變更時，會更新本頁日期並在網站上公告。</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b style="color:var(--ink)">一拍即合</b>
+    <span>互相合作　創造無間成就</span>
+    <a href="index.html">首頁</a>
+    <a href="templates.html">勞報單、簽到表範本</a>
+  </div>
+</footer>
+</body>
+</html>
