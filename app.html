@@ -241,13 +241,16 @@ window.addEventListener('hashchange',route);
 
 /* ========= 找工作 ========= */
 let JOBS=null, F={hall:'',city:''};
+const JOBS_HEAD='<div class="ph"><h1>今天缺人，找個拍檔</h1><p class="muted">按日、按班的現場工作，看清楚再報名。</p></div>'+
+  '<a class="pz wide" href="plaza.html" data-plaza-card data-sub></a>';
 function jobsReq(extra){ return Object.assign(S.worker?{a:'jobs',wid:S.worker.id,token:S.worker.token}:{a:'jobs'},extra||{}); }
 function cacheJobs(j){ JOBS=j; try{ localStorage.setItem('ypjh_jobs',JSON.stringify(j)); }catch(e){} }
 async function jobsPage(){
   if(!JOBS){
     let c=null; try{ c=JSON.parse(localStorage.getItem('ypjh_jobs')||'null'); }catch(e){}
     if(c){ JOBS=c; renderJobs(); api(jobsReq()).then(function(r){ cacheJobs(r.jobs); if(/^#?\/?$/.test(location.hash.replace('#',''))) renderJobs(); }).catch(function(){}); return; }
-    loading();
+    $app.innerHTML='<div class="page">'+JOBS_HEAD+'<div class="spin" role="status" aria-label="載入中"></div></div>';
+    if(window.PlazaCard) PlazaCard.mount($app);
     try{ cacheJobs((await api(jobsReq())).jobs); }catch(e){ $app.innerHTML=errBox(e,true); return; }
   }
   renderJobs();
@@ -256,8 +259,7 @@ function renderJobs(){
   const cities=[...new Set(JOBS.map(function(j){return j.city;}))];
   const list=JOBS.filter(function(j){ return (!F.hall||j.hall===F.hall)&&(!F.city||j.city===F.city); });
   $app.innerHTML='<div class="page">'+
-    '<div class="ph"><h1>今天缺人，找個拍檔</h1><p class="muted">按日、按班的現場工作，看清楚再報名。</p></div>'+
-    '<a class="pz wide" href="plaza.html" data-plaza-card data-sub></a>'+
+    JOBS_HEAD+
     '<div class="seg" role="group" aria-label="館別">'+['','活動館','工程館'].map(function(h){ return '<button aria-pressed="'+(F.hall===h)+'" data-h="'+h+'">'+(h||'全部')+'</button>'; }).join('')+'</div>'+
     (cities.length>1?'<select class="i" id="city" aria-label="縣市"><option value="">全部縣市</option>'+cities.map(function(c){return '<option'+(F.city===c?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select>':'')+
     (list.length?list.map(jobCard).join(''):
