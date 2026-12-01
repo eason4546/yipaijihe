@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="一拍即合">
 <meta property="og:title" content="一拍即合｜找工作・找人手">
-<meta property="og:description" content="按日、按班的現場工作，看清楚再報名。一檔活動刊一次，現場點名、簽到表和勞報單直接出。">
+<meta property="og:description" content="按日、按班的現場工作，看清楚再報名。一檔活動刊登一次，現場點名、簽到表和勞報單直接出。">
 <meta property="og:url" content="https://eason4546.github.io/yipaijihe/app.html">
 <meta property="og:image" content="https://eason4546.github.io/yipaijihe/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -326,9 +326,10 @@ function range(a,b){ return a===b||!b?md(a)+'（'+wk(a)+'）':md(a)+'－'+md(b);
 
 async function api(p){
   if(!API) throw new Error('系統設定中，請稍後再試');
-  const r=await fetch(API,{method:'POST',body:JSON.stringify(p)});
-  const j=await r.json();
-  if(!j.ok){ if(/重新登入|過期/.test(j.msg||'')){ delete S.worker; delete S.ident; save(); } throw new Error(j.msg||'發生錯誤'); }
+  let j;
+  try{ const r=await fetch(API,{method:'POST',body:JSON.stringify(p)}); j=await r.json(); }
+  catch(e){ throw new Error('連不上一拍即合，請確認網路後再試一次'); }
+  if(!j.ok){ if(/重新登入|過期/.test(j.msg||'')){ delete S.worker; delete S.ident; save(); } throw new Error(j.msg||'這次沒有成功，請再試一次'); }
   return j;
 }
 function loading(){ $app.innerHTML='<div class="spin" role="status" aria-label="載入中"></div>'; }
@@ -393,7 +394,7 @@ function renderJobs(){
     '<div class="filters"><div class="tags" role="group" aria-label="館別">'+['','活動館','工程館'].map(function(h){ return '<button aria-pressed="'+(F.hall===h)+'" data-h="'+h+'">'+(h||'全部')+'</button>'; }).join('')+'</div>'+
     (cities.length>1?'<select class="i" id="city" aria-label="縣市"><option value="">全部縣市</option>'+cities.map(function(c){return '<option'+(F.city===c?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select>':'')+'</div>'+
     (list.length?'<div class="board"><div class="eave" aria-hidden="true"><i></i><i></i></div><div class="board-in"><span class="plate">招募榜</span><div class="jlist">'+list.map(jobCard).join('')+'</div></div></div>':
-      '<div class="card empty"><img src="highfive.webp" width="560" height="322" alt=""><h3>目前沒有開放中的班別</h3><p class="muted">先登錄，有適合你的班別會第一時間通知你。</p>'+(S.worker?'':'<a class="btn o" href="#/join">登錄當拍檔</a>')+'</div>')+
+      '<div class="card empty"><img src="highfive.webp" width="560" height="322" alt=""><h3>目前沒有開放中的班別</h3><p class="muted">先註冊好，班別上架時一鍵就能報名。</p>'+(S.worker?'':'<a class="btn o" href="#/join">成為拍檔</a>')+'</div>')+
     '</div>';
   if(window.PlazaCard) PlazaCard.mount($app);
   $app.querySelectorAll('.tags button').forEach(function(b){ b.onclick=function(){ F.hall=b.dataset.h; jobsPage(); }; });
@@ -443,7 +444,7 @@ async function jobPage(pid){
   $app.querySelectorAll('[data-apply]').forEach(function(b){ b.onclick=async function(){
     if(!S.worker){ go('#/login?next='+encodeURIComponent('/job/'+pid)); return; }
     b.disabled=true; b.textContent='送出中';
-    try{ await api({a:'apply',id:S.worker.id,token:S.worker.token,shift:b.dataset.apply}); toast('報名成功！雇主確認後會通知你'); JOBS=null; jobPage(pid); }
+    try{ await api({a:'apply',id:S.worker.id,token:S.worker.token,shift:b.dataset.apply}); toast('報名成功，雇主確認後到「我的」看結果'); JOBS=null; jobPage(pid); }
     catch(e){ toast(e.message); b.disabled=false; b.textContent='報名'; }
   }; });
 }
@@ -497,10 +498,10 @@ function loginPage(){
     '<div style="text-align:center"><img src="highfive.webp" width="560" height="322" alt="" style="width:150px"><h1 style="font-size:22px;font-weight:900;margin-top:6px">登入一拍即合</h1><p class="muted">登入後就能報名、打卡、看你的出勤信用</p></div>'+
     socialButtons()+
     ((LINE_CHANNEL_ID||GOOGLE_CLIENT_ID)?'<div class="divider">或用手機登入</div>':'')+
-    '<label class="f">手機<input class="i num" id="ph" inputmode="tel" autocomplete="tel" placeholder="0912345678"></label>'+
+    '<label class="f">手機<input class="i num" id="ph" inputmode="tel" autocomplete="tel" placeholder="例：0912345678"></label>'+
     '<label class="f">4 位數登入碼<input class="i num" id="pin" inputmode="numeric" maxlength="4" type="password" autocomplete="current-password"></label>'+
     '<button class="btn o full" id="go">登入</button>'+
-    '<p class="small muted" style="text-align:center">還沒登錄？<a href="#/join?next='+encodeURIComponent(next)+'">登錄當拍檔，一分鐘完成</a></p>'+
+    '<p class="small muted" style="text-align:center">還沒註冊？<a href="#/join?next='+encodeURIComponent(next)+'">成為拍檔，一分鐘完成</a></p>'+
     '</div></div>';
   bindSocial(next,'worker');
   document.getElementById('go').onclick=async function(){
@@ -521,10 +522,10 @@ function joinPage(){
   let body='';
   if(J.step===1){
     body='<h2>先認識你</h2>'+
-      (!viaSocial&&(LINE_CHANNEL_ID||GOOGLE_CLIENT_ID)?'<p class="muted small">用 LINE 或 Google 登錄最快，不用記密碼：</p>'+socialButtons()+'<div class="divider">或直接填寫</div>':'')+
+      (!viaSocial&&(LINE_CHANNEL_ID||GOOGLE_CLIENT_ID)?'<p class="muted small">用 LINE 或 Google 註冊最快，不用記密碼：</p>'+socialButtons()+'<div class="divider">或直接填寫</div>':'')+
       (viaSocial&&S.profile?'<div class="row">'+(S.profile.picture?'<img class="avatar" src="'+esc(S.profile.picture)+'" alt="">':'')+'<span class="muted small">已用 '+(S.profile.provider==='line'?'LINE':'Google')+' 登入</span></div>':'')+
       '<label class="f">姓名<span class="h">雇主會看到，請填真實姓名</span><input class="i" id="j_name" value="'+esc(J.name||'')+'" autocomplete="name"></label>'+
-      '<label class="f">手機<span class="h">錄取後雇主才看得到</span><input class="i num" id="j_phone" inputmode="tel" value="'+esc(J.phone||'')+'" placeholder="0912345678" autocomplete="tel"></label>'+
+      '<label class="f">手機<span class="h">錄取後雇主才看得到</span><input class="i num" id="j_phone" inputmode="tel" value="'+esc(J.phone||'')+'" placeholder="例：0912345678" autocomplete="tel"></label>'+
       (viaSocial?'':'<label class="f">設定 4 位數登入碼<input class="i num" id="j_pin" inputmode="numeric" maxlength="4" type="password" value="'+esc(J.pin||'')+'" autocomplete="new-password"></label>')+
       '<label class="f">LINE 名稱<span class="h">方便雇主聯絡，可留空</span><input class="i" id="j_line" value="'+esc(J.line||'')+'"></label>';
   }else if(J.step===2){
@@ -539,11 +540,11 @@ function joinPage(){
       '<div class="f"><b style="font-size:14px">年滿 18 歲嗎？</b><div class="seg" id="j_adult"><button aria-pressed="'+(J.adult===true)+'" data-v="1">是</button><button aria-pressed="'+(J.adult===false)+'" data-v="0">否</button></div><span class="small muted">未滿 18 歲不能報名搭拆、水電等危險性工作</span></div>'+
       '<label class="row small" style="align-items:flex-start;gap:10px"><input type="checkbox" id="j_ok" style="width:20px;height:20px;margin-top:2px"'+(J.ok?' checked':'')+'><span>我同意一拍即合為了媒合工作使用以上資料，並遵守出勤信用規則。不會收集身分證字號或銀行帳號。</span></label>';
   }
-  $app.innerHTML='<div class="page"><div class="ph"><h1>登錄當拍檔</h1><p class="muted">三步完成，之後一鍵報名</p></div>'+steps+
+  $app.innerHTML='<div class="page"><div class="ph"><h1>成為拍檔</h1><p class="muted">三步完成，之後一鍵報名</p></div>'+steps+
     '<div class="card" style="gap:14px">'+body+'</div>'+
-    '<div class="btns">'+(J.step>1?'<button class="btn g" id="prev">上一步</button>':'')+'<button class="btn o" id="nextb">'+(J.step<3?'下一步':'完成登錄')+'</button></div>'+
-    (J.step===3?'<p class="small muted" style="text-align:center">完成登錄即表示你已閱讀<a href="privacy.html" target="_blank" rel="noopener">個資告知與隱私權說明</a>。</p>':'')+
-    (J.step===1&&!viaSocial?'<p class="small muted" style="text-align:center">已經登錄過？<a href="#/login?next='+encodeURIComponent(next)+'">登入</a></p>':'')+'</div>';
+    '<div class="btns">'+(J.step>1?'<button class="btn g" id="prev">上一步</button>':'')+'<button class="btn o" id="nextb">'+(J.step<3?'下一步':'完成註冊')+'</button></div>'+
+    (J.step===3?'<p class="small muted" style="text-align:center">完成註冊即表示你已閱讀<a href="privacy.html" target="_blank" rel="noopener">個資告知與隱私權說明</a>。</p>':'')+
+    (J.step===1&&!viaSocial?'<p class="small muted" style="text-align:center">已經註冊過？<a href="#/login?next='+encodeURIComponent(next)+'">登入</a></p>':'')+'</div>';
   if(J.step===1&&!viaSocial) bindSocial(next,'worker');
   $app.querySelectorAll('.picks').forEach(function(p){ p.querySelectorAll('.pick').forEach(function(b){ b.onclick=function(){ const arr=J[p.dataset.k], t=b.textContent, i=arr.indexOf(t); if(i>=0) arr.splice(i,1); else arr.push(t); b.setAttribute('aria-pressed',i<0); }; }); });
   const ad=document.getElementById('j_adult'); if(ad) ad.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ J.adult=b.dataset.v==='1'; ad.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);}); }; });
@@ -565,8 +566,8 @@ function joinPage(){
     const b=this; b.disabled=true; b.textContent='送出中';
     try{
       const r=await api({a:'signup',ident:S.ident||'',name:J.name,phone:J.phone,pin:J.pin,line:J.line,region:J.region,times:J.times,types:J.types,cert:J.cert,exp:J.exp,adult:J.adult});
-      S.worker=r; save(); J={step:1,times:[],types:[]}; toast('登錄完成，歡迎加入！'); go('#'+next);
-    }catch(e){ toast(e.message); b.disabled=false; b.textContent='完成登錄'; }
+      S.worker=r; save(); J={step:1,times:[],types:[]}; toast('註冊完成，歡迎加入！'); go('#'+next);
+    }catch(e){ toast(e.message); b.disabled=false; b.textContent='完成註冊'; }
   };
 }
 
@@ -637,7 +638,7 @@ async function checkinPage(){
       '<div><b>'+esc(cur.event.title)+'</b><div class="muted small">'+esc(cur.shift.role)+'・集合 <span class="num">'+esc(cur.shift.start)+'</span>・'+esc(cur.event.place)+'</div></div>'+
       '<div class="big" id="clock">--:--</div>'+
       '<div class="seg" style="width:100%" id="ck_t"><button aria-pressed="'+(CK.type==='上班')+'">上班</button><button aria-pressed="'+(CK.type==='下班')+'">下班</button></div>'+
-      '<input class="i num" id="ck_code" inputmode="numeric" maxlength="4" placeholder="現場口令" style="text-align:center;font-size:28px;letter-spacing:.3em;max-width:220px">'+
+      '<input class="i num" id="ck_code" inputmode="numeric" maxlength="4" placeholder="打卡口令" style="text-align:center;font-size:28px;letter-spacing:.3em;max-width:220px">'+
       '<button class="btn o full" id="ck_go">'+CK.type+'打卡</button>'+
       '<p class="small muted" id="ck_geo">打卡時會請你分享位置，只用來確認到場。</p>'+
       '<div class="meta num" style="justify-content:center"><span>上班 '+esc(cur.in||'—')+'</span><span>下班 '+esc(cur.out||'—')+'</span></div>'+
@@ -699,7 +700,7 @@ async function bossPage(){
   if(!S.ident){
     $app.innerHTML='<div class="page"><div class="ph"><h1>找人手</h1><p class="muted">一檔活動或一個工地，刊登一次就好</p></div>'+
       '<div class="card" style="gap:14px">'+
-        '<div class="cells small"><div><b>現場點名</b><span class="muted">錄取、到場、遲到、放鳥一頁搞定</span></div><div><b>臨時救援</b><span class="muted">當天缺人加價發班，信用好的人先看到</span></div><div><b>簽到表</b><span class="muted">工時自動算，一鍵列印</span></div><div><b>互評與屏蔽</b><span class="muted">看得到每位拍檔的出勤信用</span></div></div>'+
+        '<div class="cells small"><div><b>現場點名</b><span class="muted">錄取、到場、遲到、放鳥一頁搞定</span></div><div><b>臨時救援</b><span class="muted">當天缺人加價發班，薪水至少多 2 成</span></div><div><b>簽到表</b><span class="muted">工時自動算，一鍵列印</span></div><div><b>互評與屏蔽</b><span class="muted">看得到每位拍檔的出勤信用</span></div></div>'+
         ((LINE_CHANNEL_ID||GOOGLE_CLIENT_ID)?'<p class="small muted">登入後可以在這裡管理所有刊登：</p>'+socialButtons()+'<div class="divider">或</div>':'')+
         '<a class="btn b full" href="#/post">'+((LINE_CHANNEL_ID||GOOGLE_CLIENT_ID)?'不登入，直接刊登':'開始刊登')+'</a>'+
         '<p class="small muted">測試期免費。不登入也能刊登，刊登後會給你一條專屬管理連結，請收好。</p>'+
@@ -747,7 +748,7 @@ function postPage(){
       '<div class="grid2"><label class="f">開始日<input class="i" type="date" data-k="start" value="'+isoD(P.start)+'"></label><label class="f">結束日<input class="i" type="date" data-k="end" value="'+isoD(P.end)+'"></label></div></div>'+
     '<div class="card" style="gap:12px"><div class="row between"><h3>班別</h3><span class="muted small">'+P.shifts.length+' 個</span></div>'+
       P.shifts.map(function(s,i){ return '<div class="sb" data-i="'+i+'">'+
-        '<div class="sub-row"><label class="f">職務<input class="i" data-s="role" value="'+esc(s.role)+'" placeholder="動線引導、水電小工…"></label><label class="f">日期<input class="i" type="date" data-s="date" value="'+isoD(s.date)+'"></label></div>'+
+        '<div class="sub-row"><label class="f">職務<input class="i" data-s="role" value="'+esc(s.role)+'" placeholder="例：動線引導、水電小工"></label><label class="f">日期<input class="i" type="date" data-s="date" value="'+isoD(s.date)+'"></label></div>'+
         '<div class="grid2"><label class="f">集合<input class="i" type="time" data-s="start" value="'+esc(s.start)+'"></label><label class="f">下班<input class="i" type="time" data-s="end" value="'+esc(s.end)+'"></label></div>'+
         '<div class="grid2"><label class="f">計薪<select class="i" data-s="mode">'+opt(['時薪','日薪'],s.mode)+'</select></label><label class="f">金額（元）<input class="i num" data-s="price" inputmode="numeric" value="'+esc(s.price)+'"></label></div>'+
         '<div class="grid2"><label class="f">需要人數<input class="i num" data-s="count" inputmode="numeric" value="'+esc(s.count)+'"></label><label class="f">臨時救援<select class="i" data-s="rescue"><option value="">否</option><option value="1"'+(s.rescue?' selected':'')+'>是（加價）</option></select></label></div>'+
@@ -755,8 +756,8 @@ function postPage(){
         '<div class="btns"><button class="btn g sm" data-copy="'+i+'">複製這班</button>'+(P.shifts.length>1?'<button class="btn g sm" data-del="'+i+'">刪除</button>':'')+'</div></div>'; }).join('')+
       '<button class="btn g" id="p_add">＋ 新增班別</button></div>'+
     '<div class="card" style="gap:12px"><h3>其他</h3>'+
-      '<label class="f">服裝規定<input class="i" data-k="dress" value="'+esc(P.dress)+'" placeholder="全黑長褲、平底鞋"></label>'+
-      '<div class="grid2"><label class="f">供餐<input class="i" data-k="meal" value="'+esc(P.meal)+'" placeholder="晚餐便當／無"></label><label class="f">加保勞保<select class="i" data-k="insurance">'+opt(['有','無','還不確定'],P.insurance)+'</select></label></div>'+
+      '<label class="f">服裝規定<input class="i" data-k="dress" value="'+esc(P.dress)+'" placeholder="例：全黑長褲、平底鞋"></label>'+
+      '<div class="grid2"><label class="f">供餐<input class="i" data-k="meal" value="'+esc(P.meal)+'" placeholder="例：晚餐便當，或寫無"></label><label class="f">加保勞保<select class="i" data-k="insurance">'+opt(['有','無','還不確定'],P.insurance)+'</select></label></div>'+
       '<label class="f">發薪方式<select class="i" data-k="pay">'+opt(['當天現金','活動結束後 7 天內匯款','活動結束後 14 天內匯款','其他'],P.pay)+'</select></label>'+
       '<label class="f">注意事項<textarea class="i" data-k="notes">'+esc(P.notes)+'</textarea></label></div>'+
     '<button class="btn b full" id="p_go">送出刊登</button><p class="small muted" style="text-align:center">送出後我們會確認資料，通常 1 天內開放報名。送出即表示你已閱讀<a href="privacy.html" target="_blank" rel="noopener">個資告知與隱私權說明</a>。</p></div>';

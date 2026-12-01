@@ -384,7 +384,7 @@ function build(){
   pathEl=svg.querySelector('path');PL=pathEl.getTotalLength();
   /* 拍檔在路上走 */
   var n=Math.min(9,4+Math.floor(EMPS.length*0.8));
-  var lines=['今天有班嗎？','我想接急件！','救援班加給耶','升到 Lv6 了！','這家發薪很準時','一起上工吧','找搭檔中～','做完要互評喔'];
+  var lines=['今天有班嗎？','我想接急件！','救援班加給耶','升到 Lv6 了！','這家發薪很準時','一起上工吧','找拍檔中～','做完要互評喔'];
   for(i=0;i<n;i++){
     var wk=document.createElement('div');wk.className='walker';var o=i%2===0;
     var size=8.5+R()*2.5;wk.style.width=size+'cqw';
@@ -476,9 +476,9 @@ function showMe(){
   var h='<div class="hero"><img src="plaza/walker_o.webp" alt=""><div><div class="small muted">拍檔名帖</div><h2>'+esc(m.name)+'</h2><div class="chips"><span class="chip o">Lv'+L.lv+' '+L.title+'</span>'+(m.demo?'<span class="chip a">示範</span>':'')+'</div></div></div>'+
     '<div class="small muted" style="margin-top:12px">經驗值 <b class="num">'+money(m.xp)+'</b>'+(L.next?' ／ 下一級 <b class="num">'+money(L.next)+'</b>':'')+'</div><div class="bar"><i style="width:'+L.pct+'%"></i></div>'+
     '<div class="stats"><div class="stat"><b>'+m.done+'</b><span>完成任務</span></div><div class="stat"><b>'+esc(m.credit||'—')+'</b><span>出勤信用</span></div><div class="stat"><b>'+m.rescue+'</b><span>救援班</span></div></div>'+
-    '<h3>技能</h3><div class="chips">'+(m.skills.length?m.skills.map(function(s,i){return'<span class="chip '+(i%2?'b':'o')+'">'+esc(s)+'</span>';}).join(''):'<span class="muted small">登錄時勾選的工作類型會變成技能</span>')+'</div>'+
+    '<h3>技能</h3><div class="chips">'+(m.skills.length?m.skills.map(function(s,i){return'<span class="chip '+(i%2?'b':'o')+'">'+esc(s)+'</span>';}).join(''):'<span class="muted small">註冊時勾選的工作類型會變成技能</span>')+'</div>'+
     '<h3>成就徽章</h3><div class="ach">'+ach.map(function(a){return'<div class="'+(a[2]?'':'off')+'"><i>'+a[0]+'</i>'+a[1]+(a[2]===null?'<br><span class="muted">即將開放</span>':'')+'</div>';}).join('')+'</div>'+
-    (m.demo?'<div class="row2"><a class="btn o" href="app.html#/join">登錄當拍檔</a><a class="btn g" href="app.html#/login">我已經有帳號</a></div>':'<div class="row2"><a class="btn g" href="app.html#/me">我的報名</a><button class="btn b" id="toRules">升級規則</button></div>');
+    (m.demo?'<div class="row2"><a class="btn o" href="app.html#/join">成為拍檔</a><a class="btn g" href="app.html#/login">我已經有帳號</a></div>':'<div class="row2"><a class="btn g" href="app.html#/me">我的報名</a><button class="btn b" id="toRules">升級規則</button></div>');
   openSheet(h);var tr=$('toRules');if(tr)tr.onclick=showRules;
 }
 
@@ -497,7 +497,7 @@ function showShop(){
   openSheet(h);
 }
 function showSponsor(){
-  var h='<div class="hero"><img src="plaza/lot.webp" alt=""><div><div class="small muted">招募廣場</div><h2>此地招商・歡迎聯名</h2><p class="small muted">每天都有拍檔經過這裡，跟他們打聲招呼吧。</p></div></div>'+
+  var h='<div class="hero"><img src="plaza/lot.webp" alt=""><div><div class="small muted">招募廣場</div><h2>此地招商・歡迎聯名</h2><p class="small muted">拍檔找工作都會經過這條路，品牌可以在這裡跟他們打招呼。</p></div></div>'+
     '<h3>可以怎麼合作</h3><div class="plan">'+
     '<div><b>蓋一間品牌建築</b><span>空地和茶棧可以換成你的店：飲料、運動用品、工作服、機車行都很適合。</span></div>'+
     '<div><b>送拍檔小獎勵</b><span>提供折價券，拍檔做完一班或寫完評價就能抽，品牌曝光又實用。</span></div>'+
