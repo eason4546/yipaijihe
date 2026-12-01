@@ -70,14 +70,15 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 /* 跑馬燈 */
 .ticker{display:flex;height:44px;background:#E8561C;color:#0B0B0C;border-bottom:1px solid var(--rule)}
 .ticker .vp{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
-.ticker .mq{display:flex;flex:none;white-space:nowrap;animation:mq 30s linear infinite;will-change:transform}
+.ticker .mq{display:flex;flex:none;white-space:nowrap}
+.ticker.run .mq{animation:mq 30s linear infinite;will-change:transform}
 .ticker .mq span{font-size:15px;font-weight:900;letter-spacing:.06em;padding-right:18px}
 .ticker.paused .mq{animation-play-state:paused}
 .ticker button{flex:none;width:44px;border:0;border-left:1px solid #0B0B0C;background:#0B0B0C;color:#FAF9F5;display:grid;place-items:center;cursor:pointer;padding:0}
 .ticker button:focus-visible{outline-color:#FAF9F5;outline-offset:-5px}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (hover:hover){.ticker .vp:hover .mq{animation-play-state:paused}}
-@media (prefers-reduced-motion:reduce){.ticker .mq{animation:none}.ticker button{display:none}}
+@media (prefers-reduced-motion:reduce){.ticker .mq{animation:none!important}.ticker button{display:none}}
 
 /* 按鈕 */
 .btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 14px 0 20px;font-weight:900;font-size:17px;text-decoration:none;cursor:pointer}
@@ -340,6 +341,13 @@ setLink("workerLink", LINKS.worker); setLink("workerLink2", "app.html#/join");
 setLink("employerLink", LINKS.employer); setLink("employerLink2", "app.html#/post");
 ["lineLink","lineLink2"].forEach(function(id){ setLink(id, LINKS.line); });
 
+/* 跑馬燈：字型和圖片都載完才開始跑，不跟首屏搶資源 */
+(function(){
+  var t = document.getElementById("ticker"); if (!t) return;
+  function go(){ setTimeout(function(){ requestAnimationFrame(function(){ t.classList.add("run"); }); }, 600); }
+  function ready(){ if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go(); }
+  if (document.readyState === "complete") ready(); else window.addEventListener("load", ready);
+})();
 /* 跑馬燈暫停 */
 (function(){
   var t = document.getElementById("ticker"), b = t && t.querySelector("button");
