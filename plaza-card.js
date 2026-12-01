@@ -5,7 +5,7 @@
 (function(){
   if (window.PlazaCard) return;
   var CSS =
-  '.pz{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;container-type:inline-size;text-decoration:none;color:#1F2328;background:#CBE5B0;box-shadow:0 10px 28px rgba(40,60,20,.18),0 0 0 1px rgba(0,0,0,.06);isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}' +
+  '.pz{position:relative;display:block;aspect-ratio:16/9;border:1px solid var(--rule,#0B0B0C);overflow:hidden;container-type:inline-size;text-decoration:none;color:#0B0B0C;background:#CBE5B0;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}' +
   '.pz.wide{aspect-ratio:2/1}' +
   '.pz:active{transform:scale(.985)}' +
   '.pz:focus-visible{outline:3px solid #E8561C;outline-offset:3px}' +
@@ -36,13 +36,13 @@
   '@keyframes pz-shine{0%{transform:translateX(-110%)}28%,100%{transform:translateX(110%)}}' +
   /* 畫面上的介面 */
   '.pz-hud{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.2;white-space:nowrap}' +
-  '.pz-t{top:clamp(8px,2.2cqw,14px);left:clamp(8px,2.2cqw,14px);background:rgba(255,255,255,.95);color:#1F2328;border-radius:999px;padding:4px 12px 4px 4px;box-shadow:0 4px 14px rgba(0,0,0,.14);font-weight:900;font-size:clamp(14px,2.6cqw,18px)}' +
-  '.pz-t img{width:1.7em;height:1.7em;border-radius:50%;background:#FFF1E8;object-fit:contain;padding:2px}' +
-  '.pz-t em{font-style:normal;font-size:.68em;font-weight:700;background:#C94A12;color:#fff;border-radius:999px;padding:2px 7px;margin-left:2px}' +
-  '.pz-go{right:clamp(8px,2.2cqw,14px);bottom:clamp(8px,2.2cqw,14px);background:#C94A12;color:#fff;border-radius:999px;padding:.5em 1em;font-weight:900;font-size:clamp(14px,2.6cqw,18px);box-shadow:0 6px 16px rgba(232,86,28,.45);transition:transform .2s ease}' +
-  '.pz-go::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(232,86,28,.55);animation:pz-pulse 2s ease-out infinite}' +
+  '.pz-t{top:clamp(8px,2.2cqw,14px);left:clamp(8px,2.2cqw,14px);background:#FFFFFF;color:#0B0B0C;border:1px solid #0B0B0C;padding:3px 10px 3px 3px;font-weight:900;font-size:clamp(14px,2.6cqw,18px)}' +
+  '.pz-t img{width:1.7em;height:1.7em;background:#FFE7DA;object-fit:contain;padding:2px}' +
+  '.pz-t em{font-style:normal;font-size:.68em;font-weight:900;background:#E8561C;color:#0B0B0C;padding:2px 7px;margin-left:2px}' +
+  '.pz-go{right:clamp(8px,2.2cqw,14px);bottom:clamp(8px,2.2cqw,14px);background:#0B0B0C;color:#FAF9F5;padding:.5em .95em;font-weight:900;font-size:clamp(14px,2.6cqw,18px);transition:transform .2s ease}' +
+  '.pz-go::before{content:"";position:absolute;inset:0;box-shadow:0 0 0 0 rgba(232,86,28,.6);animation:pz-pulse 2s ease-out infinite}' +
   '@keyframes pz-pulse{0%{box-shadow:0 0 0 0 rgba(232,86,28,.55)}70%,100%{box-shadow:0 0 0 12px rgba(232,86,28,0)}}' +
-  '.pz-sub{left:clamp(8px,2.2cqw,14px);bottom:clamp(8px,2.2cqw,14px);background:rgba(24,28,32,.64);color:#fff;border-radius:999px;padding:.45em .95em;font-weight:700;font-size:clamp(12px,2.1cqw,15px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}' +
+  '.pz-sub{left:clamp(8px,2.2cqw,14px);bottom:clamp(8px,2.2cqw,14px);background:rgba(11,11,12,.74);color:#fff;padding:.45em .9em;font-weight:700;font-size:clamp(12px,2.1cqw,15px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}' +
   '@container (max-width:350px){.pz-sub{display:none}}' +
   '.pz-pause *,.pz-pause::after,.pz-pause *::before,.pz-pause *::after{animation-play-state:paused!important}' +
   '@media (prefers-reduced-motion:reduce){.pz *,.pz::after,.pz *::before,.pz *::after{animation:none!important}.pz-w.o{transform:translateX(37.5cqw)}.pz-w.b{transform:translateX(49cqw)}.pz-p{transform:translate(70cqw,0)}.pz-spark{opacity:1}}';
@@ -69,7 +69,7 @@
       '<span class="pz-p" aria-hidden="true"><img src="plaza/pigeon_fly.webp" alt=""></span>' +
       '<span class="pz-hud pz-t"><img src="plaza/walker_o.webp" alt="">招募廣場<em>新玩法</em></span>' +
       (sub ? '<span class="pz-hud pz-sub">招募處越蓋越大・拍檔一路升級</span>' : '') +
-      '<span class="pz-hud pz-go">點擊進入 ›</span>';
+      '<span class="pz-hud pz-go">進去逛逛 →</span>';
     if (io) io.observe(a);
   }
   function mount(root){
